@@ -66,7 +66,7 @@ export function DemoDataProvider({ children }: { children: ReactNode }) {
   const [logos, setLogos] = useState<WhiteLabelLogo[]>([]);
   const [selectedLogoId, setSelectedLogoId] = useState<string | null>(null);
   const [customBrandName, setCustomBrandName] = useState<string>("");
-  const [urlInput, setUrlInput] = useState<string>("");
+  const [urlInput, setUrlInput] = useState<string>("https://www.adititracking.com/");
   const [logoLoading, setLogoLoading] = useState<boolean>(false);
   const [logoError, setLogoError] = useState<string>("");
   const [isLogoModalOpen, setIsLogoModalOpen] = useState<boolean>(false);
@@ -293,7 +293,7 @@ export function DemoDataProvider({ children }: { children: ReactNode }) {
         }
       },
       resetBrandingAndPrompt: () => {
-        setUrlInput("");
+        setUrlInput("https://www.adititracking.com/");
         setLogoError("");
         setLogos([]);
         setSelectedLogoId(null);

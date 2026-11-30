@@ -62,9 +62,9 @@ function SchoolBusSvg() {
   return (
     <div className="flex justify-center my-1.5">
       <img
-        src="/sb-assets/images/truck_front.png"
-        alt="ET SmartBus Vehicle"
-        className="h-[76px] w-auto object-contain drop-shadow-sm"
+        src="/sb-assets/images/school_bus_real.jpg"
+        alt="Uffizio SmartBus Vehicle"
+        className="h-[88px] w-auto object-contain"
       />
     </div>
   );
