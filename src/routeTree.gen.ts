@@ -17,6 +17,7 @@ import { Route as FindTravelRouteImport } from './routes/find-travel'
 import { Route as RoutesRouteImport } from './routes/routes'
 import { Route as TrackingRouteImport } from './routes/tracking'
 import { Route as WhiteLabelRouteImport } from './routes/white-label'
+import { Route as ApiExtractLogoRouteImport } from './routes/api.extract-logo'
 import { Route as DashboardIncidentLocationRouteImport } from './routes/dashboard_.incident-location'
 import { Route as DashboardIotIncidentOperationRouteImport } from './routes/dashboard_.iot-incident-operation'
 import { Route as DashboardMoeKpiRouteImport } from './routes/dashboard_.moe-kpi'
@@ -64,6 +65,11 @@ const WhiteLabelRoute = WhiteLabelRouteImport.update({
   path: '/white-label',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiExtractLogoRoute = ApiExtractLogoRouteImport.update({
+  id: '/api/extract-logo',
+  path: '/api/extract-logo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardIncidentLocationRoute =
   DashboardIncidentLocationRouteImport.update({
     id: '/dashboard_/incident-location',
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/routes': typeof RoutesRoute
   '/tracking': typeof TrackingRoute
   '/white-label': typeof WhiteLabelRoute
+  '/api/extract-logo': typeof ApiExtractLogoRoute
   '/dashboard/incident-location': typeof DashboardIncidentLocationRoute
   '/dashboard/iot-incident-operation': typeof DashboardIotIncidentOperationRoute
   '/dashboard/moe-kpi': typeof DashboardMoeKpiRoute
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/routes': typeof RoutesRoute
   '/tracking': typeof TrackingRoute
   '/white-label': typeof WhiteLabelRoute
+  '/api/extract-logo': typeof ApiExtractLogoRoute
   '/dashboard/incident-location': typeof DashboardIncidentLocationRoute
   '/dashboard/iot-incident-operation': typeof DashboardIotIncidentOperationRoute
   '/dashboard/moe-kpi': typeof DashboardMoeKpiRoute
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/routes': typeof RoutesRoute
   '/tracking': typeof TrackingRoute
   '/white-label': typeof WhiteLabelRoute
+  '/api/extract-logo': typeof ApiExtractLogoRoute
   '/dashboard_/incident-location': typeof DashboardIncidentLocationRoute
   '/dashboard_/iot-incident-operation': typeof DashboardIotIncidentOperationRoute
   '/dashboard_/moe-kpi': typeof DashboardMoeKpiRoute
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/routes'
     | '/tracking'
     | '/white-label'
+    | '/api/extract-logo'
     | '/dashboard/incident-location'
     | '/dashboard/iot-incident-operation'
     | '/dashboard/moe-kpi'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
     | '/routes'
     | '/tracking'
     | '/white-label'
+    | '/api/extract-logo'
     | '/dashboard/incident-location'
     | '/dashboard/iot-incident-operation'
     | '/dashboard/moe-kpi'
@@ -191,6 +202,7 @@ export interface FileRouteTypes {
     | '/routes'
     | '/tracking'
     | '/white-label'
+    | '/api/extract-logo'
     | '/dashboard_/incident-location'
     | '/dashboard_/iot-incident-operation'
     | '/dashboard_/moe-kpi'
@@ -208,6 +220,7 @@ export interface RootRouteChildren {
   RoutesRoute: typeof RoutesRoute
   TrackingRoute: typeof TrackingRoute
   WhiteLabelRoute: typeof WhiteLabelRoute
+  ApiExtractLogoRoute: typeof ApiExtractLogoRoute
   DashboardIncidentLocationRoute: typeof DashboardIncidentLocationRoute
   DashboardIotIncidentOperationRoute: typeof DashboardIotIncidentOperationRoute
   DashboardMoeKpiRoute: typeof DashboardMoeKpiRoute
@@ -274,6 +287,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhiteLabelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/extract-logo': {
+      id: '/api/extract-logo'
+      path: '/api/extract-logo'
+      fullPath: '/api/extract-logo'
+      preLoaderRoute: typeof ApiExtractLogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard_/incident-location': {
       id: '/dashboard_/incident-location'
       path: '/dashboard/incident-location'
@@ -328,6 +348,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoutesRoute: RoutesRoute,
   TrackingRoute: TrackingRoute,
   WhiteLabelRoute: WhiteLabelRoute,
+  ApiExtractLogoRoute: ApiExtractLogoRoute,
   DashboardIncidentLocationRoute: DashboardIncidentLocationRoute,
   DashboardIotIncidentOperationRoute: DashboardIotIncidentOperationRoute,
   DashboardMoeKpiRoute: DashboardMoeKpiRoute,
